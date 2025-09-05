@@ -18,6 +18,12 @@ apt-get install -y \
         libc6-dev
 ```
 
+# HTTPS / SSL / TLS
+
+Please take a look at [CubeCoder's official guide for HTTPS setup](https://discourse.cubecoders.com/t/setting-up-secure-http-https-with-amp/2305).
+
+Personally, I just used [CloudFlare's free SSL feature](https://www.cloudflare.com/application-services/products/ssl/), but this is really an advanced topic that depends heavily on your setup.
+
 # Modules
 
 AMP operates as a series of instances which each use their own module that describes how the game installs, runs, etc. 
