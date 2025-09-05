@@ -1,3 +1,23 @@
+# Custom Scripts
+
+Scripts are useful for running your own commands at certain times in the container's lifecycle. For example, you could install extra dependencies for a game server on startup.
+
+To get started, make a directory inside your `/home/amp/` volume called `scripts`, so that they end up at `/home/amp/scripts`.
+
+Currently, only the Startup script is supported, but if you can think of more script use-cases, please let me know. I am happy to add more scripting support.
+
+## Startup Script
+Place a file named `startup.sh` into the `scripts` directory, and it will be run on container startup.
+
+**Example: Installing extra packages**
+```sh
+echo "Downloading dependencies for the Valheim Plus Mod..."
+apt-get update && \
+apt-get install -y \
+        libc6 \
+        libc6-dev
+```
+
 # Modules
 
 AMP operates as a series of instances which each use their own module that describes how the game installs, runs, etc. 
