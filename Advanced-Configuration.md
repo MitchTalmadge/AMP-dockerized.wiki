@@ -49,6 +49,7 @@ Here are the accepted values for the `MODULE` variable:
 | `srcds`     | Valve's Source Engine. [List of games using srcds](https://github.com/CubeCoders/AMP/wiki/Supported-Applications-Compatibility#applications-running-under-the-srcds-module)                                                                    |
 
 # Release Streams / Beta / Nightly Builds
-| Name                 | Description                                                                                        | Default Value |
+
+| Environment Variable | Description                                                                                        | Default Value |
 |----------------------|----------------------------------------------------------------------------------------------------|---------------|
 | `AMP_RELEASE_STREAM` | Valid values are `Mainline` or `Development` | `Mainline`    |
