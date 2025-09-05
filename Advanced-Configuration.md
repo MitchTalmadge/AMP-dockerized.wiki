@@ -1,0 +1,29 @@
+# Modules
+
+AMP operates as a series of instances which each use their own module that describes how the game installs, runs, etc. 
+
+By default, AMP installs the `ADS` module in the main instance, which is effectively a dashboard for creating other instances. 
+
+If you only want to run one specific game server, you have the option to run a different module than `ADS`. For example, you could run the `Minecraft` module, and when you log into AMP, you'll be immediately at the dashboard of your Minecraft server. You will not be able to create other game servers if you do this.
+
+| Environment Variable         | Description                                                                                                                                         | Default Value |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `AMP_MODULE` | Which Module to use for the Main instance created by this image (note: changing this value will have no effect after the Main instance is created). | `ADS`         |
+
+To run multiple game servers under this image, use the default value of `ADS` (Application Deployment Service) which allows you to create various modules from the web UI.
+
+To be clear, this Docker image creates ONE instance by default. If you want to create more, use `ADS` as the first instance, and create the rest with the web UI. Otherwise, you can pick any other module from the list.
+
+These days, most game servers use the `Generic` module. [For more info see the game compatibility page.](https://discourse.cubecoders.com/t/supported-applications-compatibility/1828)
+
+Here are the accepted values for the `MODULE` variable:
+
+| Module Name | Description                                                                                                   |
+|-------------|---------------------------------------------------------------------------------------------------------------|
+| `ADS`       | Application Deployment Service. Used to manage multiple modules. Need multiple game servers? Pick this.       |
+| `FiveM`     |                                                                                                               |
+| `Generic`   | This module is like a "blank slate." You will need a [Generic module template](https://github.com/CubeCoders/AMP/wiki/Configuring-the-'Generic'-AMP-module) to use this.     |
+| `McMyAdmin` | If you have a McMyAdmin Licence, this will be picked for you no matter what. It is equivalent to `Minecraft`. |
+| `Minecraft` | Java edition only. Bedrock uses Generic.                                               |
+| `Rust`      |                                                                                                               |
+| `srcds`     | Valve's Source Engine. [List of games using srcds](https://github.com/CubeCoders/AMP/wiki/Supported-Applications-Compatibility#applications-running-under-the-srcds-module)                                                                    |
