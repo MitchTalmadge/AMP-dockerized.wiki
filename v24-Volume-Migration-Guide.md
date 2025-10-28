@@ -8,7 +8,7 @@ Due to a high risk of data loss for certain game servers (ASKA, Saleblazers, Sat
 The container is configured by default to only map the volume `/home/amp/.ampdata`, which has traditionally served as the root for all AMP data (hence the name). However, some games have started to store save data in odd places, such as `/home/amp/.config`. This puts them into ephemeral storage which is **deleted** when the container is removed (such as during an update to the container through Unraid). There is no way to recover this data except by digital forensics, and even then it's highly unlikely.
 
 # Immediate Action Required
-**BEFORE UPDATING**, follow the steps below to back up your game data and change volumes.
+**BEFORE UPDATING**, follow the steps below to back up your game data and change volumes. If at any time you have questions or need help, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
 
 If you have already started the update in Unraid: I'm sorry; unfortunately there is no way to recover the data because of how eagerly Unraid deletes the old container. I dearly hope that you have  been making backups. If you do have backups, you can skip to the migration section below. Losing game data **sucks** and I know the pain well.
 
@@ -31,6 +31,41 @@ That said, I would recommend downloading the data to another location for redund
 4. Upload the files to Google Drive or wherever else is safe to you.
 
 ## Step 2: Migration
+The goal of this step is to move your volume data so that the new volume can access it properly.
+
+1. Pull/download/install the new update. (On Unraid, click "apply update". On other systems, you can do `docker compose down && docker compose pull` or similar). **DO THIS FIRST.**
+2. Stop the container if it's running.
+3. Rename your current volume to `.ampdata` (**MUST be called `.ampdata`**), and put it into a new directory. This new directory will become the `/home/amp` volume.
+    For example, assuming that your volume is at `/mnt/user/appdata/amp`, you should move it to `/mnt/user/appdata/amp/.ampdata`. Here is how you would accomplish that:
+    1. Rename the old directory to `.ampdata`: 
+        ```
+        mv /mnt/user/appdata/amp /mnt/user/appdata/.ampdata
+        ```
+    2. Optionally (though recommended), you can back up your `.ampdata` now:
+        ```
+        cp -a /mnt/user/appdata/.ampdata /mnt/user/appdata/.ampdata.bak
+        ```
+    2. Create a new directory in place of the original. This will be mapped to `/home/amp`:
+        ```
+        mkdir /mnt/user/appdata/amp
+        ```
+    3. Move the old data into the new directory, like so:
+        ```
+        mv /mnt/user/appdata/.ampdata /mnt/user/appdata/amp/
+        ```
+    4. At this point, the data that was at `/mnt/user/appdata/amp` is now at `/mnt/user/appdata/amp/.ampdata`.
+4. Update the volume in the docker configuration:
+    - For Unraid users:
+        1. Edit the volume variable: 
+        <img width="737" height="210" alt="image" src="https://github.com/user-attachments/assets/2e27ac57-1c8f-433c-8ad9-d4bd1d4098fe" />
+        
+        2. Remove `.ampdata` from the `Container Path`. If you followed my example above, you will not need to change `Host Path`:
+        <img width="992" height="328" alt="image" src="https://github.com/user-attachments/assets/fc17d5de-891d-4fad-8c69-e9c8aa249aba" />
+
+        3. Save and apply the changes.
+    - For other users:
+        1. Edit the volume mapping in your docker compose file or your `docker run` command accordingly. 
+
 
  
 ## Step 3: Restore Data
