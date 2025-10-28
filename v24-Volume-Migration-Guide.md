@@ -82,4 +82,4 @@ The goal of this step is to move your volume data so that the new volume can acc
 9. Start the game server. Sometimes it may re-install packages, but this is normal. The game saves will still be there.
 
 ## Step 4: Verify
-Log into your games and make sure your data is still there.
+Log into your games and make sure your data is still there. If it's all good, you're done!
