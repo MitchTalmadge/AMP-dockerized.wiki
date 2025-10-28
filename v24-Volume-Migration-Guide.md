@@ -1,5 +1,5 @@
 > [!WARNING]
-> You are reading this before [V24 has been released](https://github.com/MitchTalmadge/AMP-dockerized/releases/tag/v24). Thank you for reading ahead, but you **must not perform the migration steps until V24 is published.**
+> You are reading this before [V24 has been released](https://github.com/MitchTalmadge/AMP-dockerized/releases/tag/v24). Thank you for reading ahead, but you **must not perform the migration steps until V24 is released.**
 
 # Summary
 Due to a high risk of data loss for certain game servers (ASKA, Saleblazers, Satisfactory, and Sunkenland at the time of writing), it is now recommended to mount `/home/amp` instead of `/home/amp/.ampdata`, so that directories such as `/home/amp/.config` are also persisted.
