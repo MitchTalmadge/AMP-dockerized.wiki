@@ -13,6 +13,8 @@ The container is configured by default to only map the volume `/home/amp/.ampdat
 If you have already started the update in Unraid: I'm sorry; unfortunately there is no way to recover the data because of how eagerly Unraid deletes the old container. I dearly hope that you have  been making backups. If you do have backups, you can skip to the migration section below. Losing game data **sucks** and I know the pain well.
 
 ## Step 1: Make a Backup
+**Repeat these steps for each game server.**
+
 1. Log into AMP
 2. Go to your game instance
 3. Stop the game server (the backup will fail without any error messages if the game is still running)
@@ -66,9 +68,9 @@ The goal of this step is to move your volume data so that the new volume can acc
     - For other users:
         1. Edit the volume mapping in your docker compose file or your `docker run` command accordingly. 
 
-
- 
 ## Step 3: Restore Data
+**Repeat these steps for each game server.**
+
 1. Log into AMP
 2. Go to your game instance
 3. Stop the game server
@@ -76,4 +78,8 @@ The goal of this step is to move your volume data so that the new volume can acc
 5. Click on the backup you made.
 6. Click "Restore Backup" and confirm the decision.
 7. Wait for completion.
-8. Connection may be lost; wait for it to reconnect. If it takes more than a few minutes, try refreshing.
+8. Connection may be lost; if so, wait for it to reconnect, and if it takes more than a few minutes, try refreshing.
+9. Start the game server. Sometimes it may re-install packages, but this is normal. The game saves will still be there.
+
+## Step 4: Verify
+Log into your games and make sure your data is still there.
