@@ -35,7 +35,7 @@ That said, I would recommend downloading the data to another location for redund
 ## Step 2: Migration
 The goal of this step is to move your volume data so that the new volume can access it properly.
 
-1. Pull/download/install the new update. (On Unraid, click "apply update". On other systems, you can do `docker compose down && docker compose pull` or similar). **DO THIS FIRST.**
+1. Pull/download/install the new update. **DO THIS FIRST.** (On Unraid, click "apply update". On other systems, you can do `docker compose down && docker compose pull` or similar).
 2. Stop the container if it's running.
 3. Rename your current volume to `.ampdata` (**MUST be called `.ampdata`**), and put it into a new directory. This new directory will become the `/home/amp` volume.
     For example, assuming that your volume is at `/mnt/user/appdata/amp`, you should move it to `/mnt/user/appdata/amp/.ampdata`. Here is how you would accomplish that:
@@ -56,6 +56,16 @@ The goal of this step is to move your volume data so that the new volume can acc
         mv /mnt/user/appdata/.ampdata /mnt/user/appdata/amp/
         ```
     4. At this point, the data that was at `/mnt/user/appdata/amp` is now at `/mnt/user/appdata/amp/.ampdata`.
+
+If you prefer, here is a copy-pasteable script to complete this automatically from the terminal. Adjust the path according to your system.
+```
+VOLUME_PATH="/mnt/user/appdata/amp"
+mv "${VOLUME_PATH}" "${VOLUME_PATH}_old" && \
+mkdir -p "${VOLUME_PATH}" && \
+mv "${VOLUME_PATH}_old" "${VOLUME_PATH}/.ampdata" && \
+cp -a "${VOLUME_PATH}/.ampdata" "${VOLUME_PATH}/.ampdata.bak"
+```
+
 4. Update the volume in the docker configuration:
     - For Unraid users:
         1. Edit the volume variable: 
