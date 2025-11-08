@@ -76,5 +76,7 @@ Migration complete.
 8. Connection may be lost; if so, wait for it to reconnect, and if it takes more than a few minutes, try refreshing
 9. Start the game server. Sometimes it may re-install packages, but this is normal. The game saves will still be there
 
-## Step 4: Verify
+## Step 5: Verify
 Log into your games and make sure your data is still there. If it's all good, you're done!
+
+Thank you for following these steps and dealing with this complication. I don't expect this to ever happen again.
