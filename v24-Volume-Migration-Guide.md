@@ -42,7 +42,7 @@ That said, I would recommend downloading the data to another location for redund
 1. Now you should click update / pull the new image
 2. Start the container once and then stop it once it is fully booted
 
-## Step 3: Migration
+## Step 3: Change Volume
 All you have to do is change the mount point inside the container. The host mount does not need to be changed. The V24 image will detect the change and re-arrange files as needed.
 
 1. Stop the container if it's running
