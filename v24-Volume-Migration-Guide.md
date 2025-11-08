@@ -11,7 +11,7 @@ The container is configured by default to only map the volume `/home/amp/.ampdat
 **STOP**. Don't press update yet! Follow the steps below to back up your game data and change volumes. If at any time you have questions or need help, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
 
 > [!WARNING]
-> Do not skip ahead -- do not change the mount point before updating the image. V23 expects `/home/amp/.ampdata` to be mounted and will delete `.ampdata` if `/home/amp` is mounted instead. This is why you must follow this guide in the order the steps are defined.
+> Do not skip ahead -- do not change the mount point before updating the image. v23 expects `/home/amp/.ampdata` to be mounted and will delete `.ampdata` if `/home/amp` is mounted instead. This is why you must follow this guide in the order the steps are defined (backup, then update, then change mount point, then restore).
 
 ## What if I Already Updated?
 - I still recommend following the guide.
