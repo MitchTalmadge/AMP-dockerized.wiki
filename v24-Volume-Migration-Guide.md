@@ -1,4 +1,4 @@
-> [!WARNING]
+> [!CAUTION]
 > You are reading this before V24 has been released. Thank you for reading ahead, but you **must not perform the migration steps until V24 is released.**
 
 # Summary
