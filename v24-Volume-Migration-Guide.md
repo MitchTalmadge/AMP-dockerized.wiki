@@ -4,21 +4,31 @@
 # Summary
 Due to a high risk of data loss for certain game servers (ASKA, Saleblazers, Satisfactory, and Sunkenland at the time of writing), it is now recommended to mount `/home/amp` instead of `/home/amp/.ampdata`, so that directories such as `/home/amp/.config` are also persisted.
 
-# How Data Loss Occurs
+## How Data Loss Occurs
 The container is configured by default to only map the volume `/home/amp/.ampdata`, which has traditionally served as the root for all AMP data (hence the name). However, some games have started to store save data in unexpected places, such as `/home/amp/.config`. This puts them into ephemeral storage which is **deleted** when the container is removed (such as during an update to the container through Unraid). There is no way to recover this data once the container is removed.
 
-# Immediate Action Required
-**STOP**. Don't press update yet! Follow the steps below to back up your game data and change volumes. If at any time you have questions or need help, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
+# What To Do
+We are going to do four simple things, in this order: 
+1. Make Backups
+2. Update the Image
+3. Update the Volume
+4. Restore Backups
 
-> [!WARNING]
-> Do not skip ahead -- do not change the mount point before updating the image. v23 expects `/home/amp/.ampdata` to be mounted and will delete `.ampdata` if `/home/amp` is mounted instead. This is why you must follow this guide in the order the steps are defined (backup, then update, then change mount point, then restore).
+> [!TIP]
+> It is best to read all the instructions first to understand the process before actually following them.
 
-## What if I Already Updated?
-- I still recommend following the guide.
-- If you were not running one of the listed games (ASKA, Saleblazers, Satisfactory, or Sunkenland), your save data should be fine. You may need to click "update" inside your game instances to re-install any missing server files.
-- If you _were_ running one of those games, and you don't see your game saves anymore, I am sorry 💔 The data is gone if you do not have a backup.
+> [!WARNING] 
+> - Don't press update yet! The backups must be completed first. If at any time you have questions or need help, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
+> - Don't skip ahead. Don't try changing the mount point before updating the image. 
+>     - v23 expects `/home/amp/.ampdata` to be mounted and will delete `.ampdata` if `/home/amp` is mounted instead. This is why you must follow this guide in the order the steps are defined (backup, then update, then change mount point, then restore).
 
-## Step 1: Make a Backup
+> [!NOTE]
+> If you have already updated the image:
+> - I still recommend following the guide.
+> - If you were not running one of the listed games (ASKA, Saleblazers, Satisfactory, or Sunkenland), your save data should be fine. You may need to click "update" inside your game instances to re-install any missing server files.
+> - If you _were_ running one of those games, and you don't see your game saves anymore, I am sorry 💔 The data is gone if you do not have a backup.
+
+## Step 1: Make Backups
 **Repeat these steps for each game server.**
 
 1. Log into AMP
@@ -38,11 +48,11 @@ That said, I would recommend downloading the data to another location for redund
 3. Right-click and Download each file in that folder (including `Backups.json`)
 4. Upload the files to Google Drive or wherever else is safe to you
 
-## Step 2: Update
+## Step 2: Update the Image
 1. Now you should click update / pull the new image
 2. Start the container once and then stop it once it is fully booted
 
-## Step 3: Change Volume
+## Step 3: Update the Volume
 All you have to do is change the mount point inside the container. The host mount does not need to be changed. The V24 image will detect the change and re-arrange files as needed.
 
 1. Stop the container if it's running
@@ -63,7 +73,7 @@ Updated volume mount detected. Migrating .ampdata...
 Migration complete.
 ```
 
-## Step 4: Restore Data
+## Step 4: Restore Backups
 **Repeat these steps for each game server.**
 
 1. Log into AMP
