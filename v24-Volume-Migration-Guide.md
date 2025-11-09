@@ -76,10 +76,14 @@ All you have to do is change the mount point inside the container. The host moun
     - For `docker compose` & `docker run`: Change the volume from e.g. `somedir:/home/amp/.ampdata` to `somedir:/home/amp/`
 3. Start the container. In the startup logs, you should see these messages: 
 ```
-Checking volume structure...
-Updated volume mount detected. Migrating .ampdata...
+Checking data volume...
+Updated data volume detected. Migration is required.
+Beginning data migration...
 Migration complete.
+Data volume is ok!
 ```
+
+If not, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
 
 ## Step 4: Restore Backups
 **Repeat these steps for each game server.**
