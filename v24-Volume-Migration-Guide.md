@@ -41,16 +41,17 @@ We are going to do four simple things, in this order:
 
 Once finished, a copy of your save data is safely backed up to the correct part of the container that persists between updates. 
 
-That said, I would recommend downloading the data to another location for redundancy:   
-
-1. Go to the File Manager tab
-2. Click on `LocalBackups`
-3. Right-click and Download each file in that folder (including `Backups.json`)
-4. Upload the files to Google Drive or wherever else is safe to you
+> [!TIP]
+> Although the data should be safe now, I would still recommend downloading the data to another location, such as Google Drive:   
+> 1. Go to the File Manager tab
+> 2. Click on `LocalBackups`
+> 3. Right-click and Download each file in that folder (including `Backups.json`)
+> 4. Put the files somewhere safe :)
 
 ## Step 2: Update the Image
-1. Now you should click update / pull the new image
-2. Start the container once and then stop it once it is fully booted
+1. Stop the container. If using Docker Compose, bring it `down` as well.
+2. Click update / pull the new image (`mitchtalmadge/amp-dockerized:v24`)
+3. Start the container once and then stop it once it is fully booted
 
 ## Step 3: Update the Volume
 All you have to do is change the mount point inside the container. The host mount does not need to be changed. The V24 image will detect the change and re-arrange files as needed.
