@@ -51,7 +51,14 @@ Once finished, a copy of your save data is safely backed up to the correct part 
 ## Step 2: Update the Image
 1. Stop the container. If using Docker Compose, bring it `down` as well.
 2. Click update / pull the new image (`mitchtalmadge/amp-dockerized:v24`)
-3. Start the container once and then stop it once it is fully booted
+3. Start the container once and then stop it once it is fully booted. Make sure the logs say (near the beginning):
+
+```
+Checking data volume...
+Data volume is ok!
+```
+
+If not, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
 
 ## Step 3: Update the Volume
 All you have to do is change the mount point inside the container. The host mount does not need to be changed. The V24 image will detect the change and re-arrange files as needed.
