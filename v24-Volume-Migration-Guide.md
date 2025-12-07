@@ -66,10 +66,10 @@ All you have to do is change the mount point inside the container. The host moun
 2. Update the volume in the docker configuration:
     - For Unraid users:
         1. Edit the volume variable: 
-        <img width="737" height="210" alt="image" src="https://github.com/user-attachments/assets/2e27ac57-1c8f-433c-8ad9-d4bd1d4098fe" />
+        <img width="737" alt="image" src="https://github.com/user-attachments/assets/2e27ac57-1c8f-433c-8ad9-d4bd1d4098fe" />
         
         2. Remove `.ampdata` from the `Container Path`. Don't change the Host Path:
-        <img width="992" height="328" alt="image" src="https://github.com/user-attachments/assets/fc17d5de-891d-4fad-8c69-e9c8aa249aba" />
+        <img width="992" alt="image" src="https://github.com/user-attachments/assets/fc17d5de-891d-4fad-8c69-e9c8aa249aba" />
 
         3. Save and apply the changes
     - For `docker compose` & `docker run`: Change the volume from e.g. `somedir:/home/amp/.ampdata` to `somedir:/home/amp/`
