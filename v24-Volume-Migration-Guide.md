@@ -18,7 +18,7 @@ Don't be frightened, it's actually pretty easy! We are going to do four simple t
 
 > [!WARNING] 
 > - Don't press update yet! The backups must be completed first. If at any time you have questions or need help, please [post in the discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/247).
-> - Don't skip ahead. Don't try changing the mount point before updating the image. 
+> - Don't skip ahead. Don't try changing the mount point before updating the image. Follow the steps as I have written them and you will be fine!
 >     - v23 is built to mount `/home/amp/.ampdata` and will not persist `.ampdata` if `/home/amp` is mounted instead. This is why you must follow this guide in the order the steps are defined (backup, then update, then change mount point, then restore).
 
 > [!NOTE]
