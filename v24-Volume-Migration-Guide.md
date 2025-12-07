@@ -49,7 +49,7 @@ Once finished, a copy of your save data is safely backed up to the correct part 
 
 ## Step 2: Update the Image
 1. Stop the container. If using Docker Compose, bring it `down` as well.
-2. Click update / pull the new image (`mitchtalmadge/amp-dockerized:v24`)
+2. Click update / pull the new image (`mitchtalmadge/amp-dockerized:latest` or `mitchtalmadge/amp-dockerized:v24`)
 3. Start the container once and then stop it once it is fully booted. Make sure the logs say (near the beginning):
 
 ```
