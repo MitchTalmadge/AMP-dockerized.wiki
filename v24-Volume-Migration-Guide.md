@@ -41,7 +41,7 @@ Don't be frightened, it's actually pretty easy! We are going to do four simple t
 Once finished, a copy of your save data is safely backed up to the correct part of the container that persists between updates. 
 
 > [!TIP]
-> Although the data should be safe now, I would still recommend downloading the data to another location, such as Google Drive:   
+> Although the data should be safe now, I would still recommend downloading the data to another location, such as Google Drive; frankly it's just good practice:   
 > 1. Go to the File Manager tab
 > 2. Click on `LocalBackups`
 > 3. Right-click and Download each file in that folder (including `Backups.json`)
