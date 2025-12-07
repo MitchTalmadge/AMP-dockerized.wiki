@@ -7,7 +7,7 @@ Before v24, we recommended mounting `/home/amp/.ampdata`, which has traditionall
 > Even if you do not host these games, I still would recommend doing the migration.
 
 # How to Migrate
-We are going to do four simple things, in this order: 
+Don't be frightened, it's actually pretty easy! We are going to do four simple things, in this order: 
 1. Make Backups
 2. Update the Image
 3. Update the Volume
