@@ -98,6 +98,6 @@ If not, please [post in the discussion](https://github.com/MitchTalmadge/AMP-doc
 9. Start the game server. Sometimes it may re-install packages, but this is normal. The game saves will still be there
 
 ## Step 5: Verify
-Log into your games and make sure your data is still there. If it's all good, you're done! I’d love if you’d let me know that it went okay in [this discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/258) :)
+Log into your games and make sure your data is still there. If it's all good, you're done! I’d love if you’d let me know that it went okay in [this discussion](https://github.com/MitchTalmadge/AMP-dockerized/discussions/258#discussioncomment-15188571) :)
 
 Thank you for following these steps and dealing with this complication. I don't expect this to ever happen again.
